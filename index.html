@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qazaa Namaz Calculator · Spiritual precision</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="">
+
+    <div class="container" id="appContainer">
+
+        <!-- header with theme toggle -->
+
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+            <h1>🕌 Qazaa Namaz <span>Calculator</span></h1>
+            <button class="btn btn-theme" id="themeToggle" aria-label="switch theme">🌓 Light/Dark</button>
+        </div>
+
+        <!-- input section -->
+
+        <div class="input-panel">
+            <div class="input-field">
+                <label>📆 Years missed</label>
+                <input type="number" id="years" min="0" value="0" step="1" placeholder="0">
+            </div>
+            <div class="input-field">
+                <label>📅 Months missed</label>
+                <input type="number" id="months" min="0" value="0" step="1" placeholder="0">
+            </div>
+            <div class="input-field">
+                <label>🌙 Days missed</label>
+                <input type="number" id="days" min="0" value="0" step="1" placeholder="0">
+            </div>
+        </div>
+
+        <!-- extra options & buttons -->
+
+        <div class="inline-options">
+            <div class="checkbox-witr">
+                <input type="checkbox" id="includeWitr" checked> <label for="includeWitr">Include Witr
+                    (optional)</label>
+            </div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-left: auto;">
+                <div class="input-field" style="min-width: 150px;">
+                    <label>🎯 Daily target</label>
+                    <input type="number" id="dailyTarget" min="0" value="5" step="1">
+                </div>
+                <div class="input-field" style="min-width: 150px;">
+                    <label>✅ Already prayed</label>
+                    <input type="number" id="alreadyPrayed" min="0" value="0" step="1">
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-primary" id="calculateBtn">✨ Calculate now</button>
+            <button class="btn btn-secondary" id="resetBtn">🔄 Reset all</button>
+        </div>
+
+        <!-- summary totals -->
+
+        <div class="summary-total">
+            <span class="total-label">Total Qazaa prayers</span>
+            <span class="total-value" id="totalPrayers">0</span>
+        </div>
+
+        <!-- individual prayer cards -->
+
+        <h2><i>🕋</i> missed prayers breakdown</h2>
+        <div class="results-grid" id="prayerCardsContainer">
+            <div class="prayer-card">
+                <div class="prayer-name">Fajr</div>
+                <div class="prayer-count" id="fajrCount">0</div>
+            </div>
+            <div class="prayer-card">
+                <div class="prayer-name">Dhuhr</div>
+                <div class="prayer-count" id="dhuhrCount">0</div>
+            </div>
+            <div class="prayer-card">
+                <div class="prayer-name">Asr</div>
+                <div class="prayer-count" id="asrCount">0</div>
+            </div>
+            <div class="prayer-card">
+                <div class="prayer-name">Maghrib</div>
+                <div class="prayer-count" id="maghribCount">0</div>
+            </div>
+            <div class="prayer-card">
+                <div class="prayer-name">Isha</div>
+                <div class="prayer-count" id="ishaCount">0</div>
+            </div>
+            <div class="prayer-card" id="witrCard">
+                <div class="prayer-name">Witr</div>
+                <div class="prayer-count" id="witrCount">0</div>
+            </div>
+        </div>
+
+        <!-- yearly breakdown & progress -->
+
+        <div class="progress-section">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <span class="breakdown-text" id="yearlyBreakdown">📌 Per year: —</span>
+                <span class="breakdown-text" id="completionEstimate">⏳ Est. days: —</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <p style="margin-top: 0.5rem; font-size: 1rem; opacity: 0.8;">📊 completion based on already prayed</p>
+        </div>
+    </div>
+
+    <!-- toast container -->
+
+    <div id="toast" class="toast"></div>
+
+    <script src="Apps.mjs"></script>
+
+</body>
+
+</html>

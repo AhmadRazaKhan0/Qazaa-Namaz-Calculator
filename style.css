@@ -1,0 +1,748 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+    transition: background-color 0.3s ease, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+:root {
+    --bg-gradient: linear-gradient(145deg, #f9f7f3 0%, #f0ede5 100%);
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-glass: blur(12px);
+    --text-primary: #1e2b2f;
+    --text-secondary: #2d4a4f;
+    --accent-emerald: #0f6b5e;
+    --accent-gold: #b68b40;
+    --accent-royal: #2a5c7a;
+    --shadow: 0 15px 35px -10px rgba(0, 40, 30, 0.15);
+    --border-light: 1px solid rgba(255, 255, 255, 0.4);
+    --input-bg: rgba(255, 255, 255, 0.7);
+    --progress-fill: #0f6b5e;
+    --progress-bg: #e0e0d0;
+    --toast-bg: #2d4a4f;
+    --toast-text: #fefae0;
+    --pattern-opacity: 0.06;
+}
+
+body.dark {
+    --bg-gradient: linear-gradient(145deg, #121e24 0%, #1a2a30 100%);
+    --card-bg: rgba(25, 40, 45, 0.8);
+    --card-glass: blur(12px);
+    --text-primary: #eef1e6;
+    --text-secondary: #c2c9b5;
+    --accent-emerald: #2b9c86;
+    --accent-gold: #e5b567;
+    --accent-royal: #6a9fcf;
+    --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.5);
+    --border-light: 1px solid rgba(255, 255, 255, 0.08);
+    --input-bg: rgba(35, 55, 60, 0.8);
+    --progress-fill: #2b9c86;
+    --progress-bg: #2e4045;
+    --toast-bg: #b68b40;
+    --toast-text: #0f1c1f;
+    --pattern-opacity: 0.1;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    position: relative;
+    backdrop-filter: var(--card-glass);
+}
+
+/* subtle islamic geometric pattern (overlay) */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        repeating-linear-gradient(45deg,
+            transparent 0px, transparent 12px,
+            rgba(182, 139, 64, var(--pattern-opacity)) 12px,
+            rgba(15, 107, 94, var(--pattern-opacity)) 13px,
+            transparent 13px, transparent 25px),
+        repeating-linear-gradient(135deg,
+            transparent 0px, transparent 18px,
+            rgba(42, 92, 122, calc(var(--pattern-opacity)*1.5)) 18px,
+            transparent 20px, transparent 35px);
+    background-size: 70px 70px, 90px 90px;
+    z-index: 0;
+}
+
+.container {
+    max-width: 1300px;
+    width: 100%;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 3rem 3rem 2.5rem 2.5rem;
+    box-shadow: var(--shadow);
+    padding: 2.2rem 2rem;
+    border: var(--border-light);
+    position: relative;
+    z-index: 10;
+    transition: background 0.4s, box-shadow 0.4s;
+}
+
+/* -------------------- typography & headings -------------------- */
+
+h1,
+h2 {
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+h1 {
+    font-size: 2.4rem;
+    color: var(--accent-emerald);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-left: 6px solid var(--accent-gold);
+    padding-left: 1.5rem;
+    margin-bottom: 1.8rem;
+}
+
+h1 span {
+    font-size: 1.1rem;
+    background: var(--accent-gold);
+    color: #0f1c1f;
+    padding: 0.2rem 1rem;
+    border-radius: 40px;
+    margin-left: 1rem;
+    font-weight: 500;
+}
+
+h2 {
+    font-size: 1.7rem;
+    color: var(--accent-royal);
+    margin: 2rem 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+h2 i {
+    font-style: normal;
+    font-size: 2rem;
+    opacity: 0.8;
+}
+
+.input-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.8rem 1.5rem;
+    border-radius: 2.5rem;
+    margin: 1.5rem 0 1rem;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.02), 0 8px 20px rgba(0, 30, 20, 0.1);
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.input-field label {
+    font-weight: 500;
+    color: var(--accent-gold);
+    letter-spacing: 0.5px;
+    font-size: 1.1rem;
+}
+
+.input-field input {
+    background: var(--input-bg);
+    border: 1px solid rgba(182, 139, 64, 0.3);
+    border-radius: 2rem;
+    padding: 0.9rem 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    outline: none;
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    backdrop-filter: blur(4px);
+}
+
+.input-field input:focus {
+    border-color: var(--accent-emerald);
+    box-shadow: 0 0 0 4px rgba(15, 107, 94, 0.15);
+}
+
+.input-field input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.input-field input[type="number"]::-webkit-outer-spin-button,
+.input-field input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.inline-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+    margin: 1rem 0 0.5rem;
+}
+
+.checkbox-witr {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(182, 139, 64, 0.1);
+    padding: 0.5rem 1.5rem;
+    border-radius: 40px;
+}
+
+.checkbox-witr input {
+    width: 1.3rem;
+    height: 1.3rem;
+    accent-color: var(--accent-gold);
+}
+
+/* ----- buttons (glass) ----- */
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin: 2rem 0 1rem;
+}
+
+.btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.9rem 2.2rem;
+    border-radius: 3rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+    letter-spacing: 0.3px;
+}
+
+.btn-primary {
+    background: var(--accent-emerald);
+    color: white;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.btn-primary:hover {
+    background: #0d5e52;
+    transform: scale(1.02);
+    box-shadow: 0 12px 25px -5px #0f6b5e80;
+}
+
+.btn-secondary {
+    background: rgba(182, 139, 64, 0.2);
+    border: 1px solid var(--accent-gold);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(182, 139, 64, 0.4);
+}
+
+.btn-theme {
+    background: transparent;
+    border: 1px solid var(--accent-royal);
+    padding: 0.9rem 1.8rem;
+    margin-left: auto;
+}
+
+/* loading animation on calculate */
+
+.btn.loading {
+    pointer-events: none;
+    opacity: 0.7;
+    position: relative;
+    color: transparent;
+}
+
+.btn.loading::after {
+    content: " ";
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 3px solid white;
+    border-color: white transparent white transparent;
+    border-radius: 50%;
+    position: absolute;
+    left: calc(50% - 0.8rem);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ripple simulation */
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.4rem;
+    margin: 1.5rem 0;
+}
+
+.prayer-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 1.8rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 20, 10, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    transition: all 0.2s;
+}
+
+.prayer-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.prayer-name {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--accent-gold);
+}
+
+.prayer-count {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--accent-emerald);
+    text-shadow: 0 2px 10px rgba(15, 107, 94, 0.3);
+    transition: all 0.1s;
+}
+
+.summary-total {
+    background: linear-gradient(145deg, var(--accent-royal), #1d4d65);
+    color: white;
+    border-radius: 2rem;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.5rem 0;
+}
+
+.total-label {
+    font-size: 1.6rem;
+    font-weight: 300;
+}
+
+.total-value {
+    font-size: 3.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.progress-section {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 2rem;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 2rem;
+    background: var(--progress-bg);
+    border-radius: 3rem;
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-emerald));
+    border-radius: 3rem;
+    transition: width 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    box-shadow: 0 0 15px #b68b40;
+}
+
+.breakdown-text {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--toast-bg);
+    color: var(--toast-text);
+    padding: 1rem 2rem;
+    border-radius: 60px;
+    font-weight: 500;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s;
+    z-index: 9999;
+    border-left: 6px solid var(--accent-gold);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* responsiveness */
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1.2rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .prayer-count {
+        font-size: 2.2rem;
+    }
+
+    .total-value {
+        font-size: 2.2rem;
+    }
+
+    .btn {
+        padding: 0.7rem 1.5rem;
+    }
+}
+
+/* ============================================================
+   ENHANCED RESPONSIVE ADDITIONS (no existing code changed)
+   ============================================================ */
+
+/* ---- base fluid sizing ---- */
+html {
+    font-size: clamp(13px, 1.4vw, 16px);
+}
+
+/* ---- container fluid padding ---- */
+.container {
+    padding: clamp(1rem, 4vw, 2.2rem);
+    border-radius: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem);
+    margin: 0 auto;
+}
+
+/* ---- heading fluid size ---- */
+h1 {
+    font-size: clamp(1.3rem, 4vw, 2.4rem);
+    padding-left: clamp(0.8rem, 2vw, 1.5rem);
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+h1 span {
+    font-size: clamp(0.8rem, 2vw, 1.1rem);
+    margin-left: 0.5rem;
+}
+
+h2 {
+    font-size: clamp(1.1rem, 3vw, 1.7rem);
+}
+
+/* ---- input panel ---- */
+.input-panel {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    padding: clamp(1rem, 3vw, 1.8rem) clamp(0.8rem, 2.5vw, 1.5rem);
+    gap: clamp(0.8rem, 2vw, 1.5rem);
+    border-radius: clamp(1.2rem, 3vw, 2.5rem);
+}
+
+.input-field label {
+    font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+}
+
+.input-field input {
+    padding: clamp(0.6rem, 1.5vw, 0.9rem) clamp(0.9rem, 2vw, 1.5rem);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    border-radius: 2rem;
+}
+
+/* ---- inline options row ---- */
+.inline-options {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: clamp(0.8rem, 2vw, 2rem);
+}
+
+.checkbox-witr {
+    padding: 0.5rem clamp(0.8rem, 2vw, 1.5rem);
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+}
+
+/* ---- buttons ---- */
+.btn {
+    padding: clamp(0.6rem, 1.5vw, 0.9rem) clamp(1.2rem, 3vw, 2.2rem);
+    font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+    border-radius: 3rem;
+}
+
+.button-group {
+    gap: clamp(0.7rem, 2vw, 1.2rem);
+    margin: clamp(1rem, 3vw, 2rem) 0 clamp(0.5rem, 1.5vw, 1rem);
+}
+
+/* ---- summary total ---- */
+.summary-total {
+    padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 3vw, 2rem);
+    border-radius: clamp(1rem, 2.5vw, 2rem);
+    gap: 0.5rem;
+}
+
+.total-label {
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.total-value {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+/* ---- prayer cards ---- */
+.results-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: clamp(0.8rem, 2vw, 1.4rem);
+}
+
+.prayer-card {
+    padding: clamp(1rem, 2.5vw, 1.5rem) clamp(0.6rem, 1.5vw, 1rem);
+    border-radius: clamp(1rem, 2.5vw, 1.8rem);
+}
+
+.prayer-name {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.prayer-count {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+}
+
+/* ---- progress section ---- */
+.progress-section {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border-radius: clamp(1rem, 2.5vw, 2rem);
+}
+
+.breakdown-text {
+    font-size: clamp(0.85rem, 1.8vw, 1.2rem);
+    gap: clamp(0.8rem, 2vw, 2rem);
+}
+
+.progress-bar {
+    height: clamp(1.2rem, 2.5vw, 2rem);
+    border-radius: 3rem;
+}
+
+/* ---- toast ---- */
+.toast {
+    bottom: clamp(15px, 3vw, 30px);
+    right: clamp(10px, 3vw, 30px);
+    left: clamp(10px, 3vw, auto);
+    padding: clamp(0.6rem, 1.5vw, 1rem) clamp(1rem, 3vw, 2rem);
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+    border-radius: 60px;
+    max-width: calc(100vw - 20px);
+}
+
+/* ============================================================
+   BREAKPOINT: <= 900px  (tablets / large phones landscape)
+   ============================================================ */
+@media (max-width: 900px) {
+    .inline-options {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .inline-options>div[style] {
+        margin-left: 0 !important;
+    }
+
+    .inline-options>div[style] .input-field {
+        min-width: unset !important;
+        width: 100%;
+    }
+
+    .button-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .results-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ============================================================
+   BREAKPOINT: <= 600px  (phones)
+   ============================================================ */
+@media (max-width: 600px) {
+    body {
+        padding: 0.5rem;
+        align-items: flex-start;
+    }
+
+    .container {
+        padding: 1rem;
+        border-radius: 1.5rem;
+        margin: 0;
+    }
+
+    .container>div:first-child {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.8rem;
+    }
+
+    .btn-theme {
+        width: 100%;
+        text-align: center;
+        margin-left: 0 !important;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        padding-left: 0.8rem;
+        border-left-width: 4px;
+        margin-bottom: 1rem;
+    }
+
+    h1 span {
+        margin-left: 0.3rem;
+    }
+
+    .input-panel {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+        padding: 1rem;
+        border-radius: 1.2rem;
+    }
+
+    .input-panel .input-field:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .inline-options {
+        gap: 0.8rem;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .summary-total {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.3rem;
+        padding: 1rem;
+    }
+
+    .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    .progress-section>div:first-child {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .breakdown-text {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .toast {
+        left: 10px;
+        right: 10px;
+        bottom: 15px;
+        text-align: center;
+        border-radius: 1rem;
+    }
+}
+
+/* ============================================================
+   BREAKPOINT: <= 380px  (small phones - iPhone SE etc.)
+   ============================================================ */
+@media (max-width: 380px) {
+    .input-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .input-panel .input-field:last-child {
+        grid-column: auto;
+    }
+
+    .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    h1 {
+        font-size: 1.2rem;
+    }
+
+    .prayer-count {
+        font-size: 1.6rem;
+    }
+
+    .total-value {
+        font-size: 1.8rem;
+    }
+}
+
+/* ============================================================
+   BREAKPOINT: >= 1400px  (large desktops)
+   ============================================================ */
+@media (min-width: 1400px) {
+    .results-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .input-panel {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
